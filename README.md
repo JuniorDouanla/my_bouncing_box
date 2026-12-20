@@ -1,24 +1,25 @@
-# Welcome to My Bouncing Box
-***
+# Bienvenue dans My Bouncing Box
 
-## Task
-Reproduire l'écran de veille Windows « Bounce » : une boîte se déplace en diagonale et change de direction à chaque fois qu'elle touche un bord de l'écran, uniquement en JavaScript (sans canvas, sans jQuery, sans modifier le HTML).
+## Tâche
+Le but est de reproduire le célèbre économiseur d'écran de Windows « Bounce » : une boîte bleue qui se déplace en diagonale sur un fond noir et rebondit sur les bords de l'écran.
+
+La boîte doit afficher le login Qwasar en minuscules. Le point (0, 0) est en haut à gauche de l'écran. Chaque fois que la boîte touche un bord, elle change de direction sur cet axe. La difficulté : tout faire en JavaScript, sans modifier le HTML, sans canvas ni jQuery, avec 2 à 3 rebonds en moins de 40 secondes.
 
 ## Description
-Le script récupère la div avec `getElementById` et y affiche mon login. Toutes les 300 ms, `setInterval` déplace la boîte de 40px en x et en y. Quand elle atteint un bord, la direction concernée s'inverse (dx ou dy). La position est appliquée avec `style.left` et `style.top`.
+J'ai résolu l'exercice en JavaScript :
+1. Je récupère la boîte avec `document.getElementById` et je remplace son texte par mon login.
+2. Je garde sa position dans `x` et `y`, et sa vitesse dans `dx` et `dy` (40 pixels par déplacement).
+3. Avec `setInterval`, toutes les 0,3 seconde :
+   - je calcule les limites de l'écran avec `window.innerWidth` et `window.innerHeight`, moins la taille de la boîte ;
+   - j'ajoute `dx` à `x` et `dy` à `y` ;
+   - si la boîte dépasse un bord, je la remets sur le bord et j'inverse la direction (`dx = -dx` ou `dy = -dy`) ;
+   - je mets à jour `left` et `top` de la boîte.
 
 ## Installation
-Aucune installation nécessaire.
+Aucune installation nécessaire. Il suffit d'un navigateur web.
 
-## Usage
-Ouvrir `index.html` dans un navigateur : la boîte rebondit automatiquement.
-```
-open index.html
-```
+## Utilisation
+Ouvrez index.html dans un navigateur. La boîte bleue se met à rebondir sur les bords de l'écran.
 
-### The Core Team
+### L'équipe
 DOUANLA FOPA Junior
-
-
-<span><i>Made at <a href='https://qwasar.io'>Qwasar SV -- Software Engineering School</a></i></span>
-<span><img alt='Qwasar SV -- Software Engineering School's Logo' src='https://storage.googleapis.com/qwasar-public/qwasar-logo_50x50.png' width='20px' /></span>
